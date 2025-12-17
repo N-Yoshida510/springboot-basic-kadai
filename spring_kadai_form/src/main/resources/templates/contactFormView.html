@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>お問い合わせフォーム</title>
+
+<style>
+    /* フォーム全体 */
+    .form-row {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 8px;
+    }
+
+    /* ラベルの幅を固定 */
+    .form-row label {
+        width: 140px;
+    }
+
+    /* 入力欄の幅を統一 */
+    .form-row input,
+    .form-row textarea {
+        width: 300px;
+    }
+
+    /* エラーメッセージ */
+    .error {
+        color: red;
+        margin-left: 140px; /* 入力欄の開始位置に合わせる */
+        margin-bottom: 8px;
+    }
+</style>
+
+</head>
+<body>
+
+<h1>お問い合わせフォーム</h1>
+
+<form th:action="@{/contact/confirm}" method="post" th:object="${contactForm}">
+
+    <div class="form-row">
+        <label for="name">お名前</label>
+        <input type="text" th:field="*{name}" id="name">
+    </div>
+    <div class="error" th:errors="*{name}"></div>
+
+    <div class="form-row">
+        <label for="email">メールアドレス</label>
+        <input type="text" th:field="*{email}" id="email">
+    </div>
+    <div class="error" th:errors="*{email}"></div>
+
+    <div class="form-row">
+        <label for="message">お問い合わせ内容</label>
+        <textarea th:field="*{message}" id="message" rows="5"></textarea>
+    </div>
+    <div class="error" th:errors="*{message}"></div>
+
+    <button type="submit">確認画面へ</button>
+</form>
+
+</body>
+</html>
+
